@@ -17,7 +17,7 @@ else:
     }
 
 try:
-    demo_page = requests.get(demo_url, headers=headers, proxies=proxies)
+    demo_page = requests.get(demo_url, headers=headers)
 except Exception as e:
     print('Ошибка доступа к сайту! Проверьте правильность прокси или попробуйте другой!')
 
@@ -50,3 +50,4 @@ if 'Ваша электронная почта' in demo_page.text:
 
 else:
     print('Невозможно получить тестовый период')
+
