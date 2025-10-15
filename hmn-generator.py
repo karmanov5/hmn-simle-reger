@@ -8,13 +8,6 @@ root_url = 'https://hidenow.name'
 demo_url = root_url + '/ru/demo/'
 ua = UserAgent()
 headers = {'User-Agent': ua.random}
-proxy = input('Введите прокси в формате `ip:port`. Оставьте поле пустым, чтобы не использовать прокси: ')
-if proxy == '':
-    proxies = None
-else:
-    proxies = {
-        'https': f'http://{proxy}',
-    }
 
 try:
     demo_page = requests.get(demo_url, headers=headers)
@@ -50,5 +43,6 @@ if 'Ваша электронная почта' in demo_page.text:
 
 else:
     print('Невозможно получить тестовый период')
+
 
 
