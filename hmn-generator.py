@@ -27,14 +27,14 @@ if 'Ваша электронная почта' in demo_page.text:
 
     response = requests.post('https://hidenow.name/ru/demo/success/', data={
         "demo_mail": f"{email}"
-    }, headers=headers, proxies=proxies)
+    }, headers=headers)
 
     if 'Ваш код выслан на почту' in response.text:
         confirm = input('Введите полученную ссылку для подтверждения e-mail адреса: ')
         
         while True:
             try:
-                response = requests.get(confirm, headers=headers, proxies=proxies)
+                response = requests.get(confirm, headers=headers)
                 if 'Спасибо' in response.text:
                     print('Почта подтверждена. Код отправлен на вашу почту!')
                     break
@@ -50,4 +50,5 @@ if 'Ваша электронная почта' in demo_page.text:
 
 else:
     print('Невозможно получить тестовый период')
+
 
